@@ -1,0 +1,185 @@
+name: Reproducibility Challenge - Source Party
+description: Submit your work as a Source Party for the OHBM-OSSIG Reproducibility Challenge.
+title: "Repro Challenge 2027: "
+labels: ["reproducibility-challenge", "source-party"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        # OHBM-OSSIG Reproducibility Challenge: Source Party Submission
+
+        Thank you for joining the challenge! Please fill in the fields below by **June 1st 2027**. Fields marked with * are required.
+
+        **About the challenge**: The OHBM Open Science SIG Reproducibility Challenge is an opportunity to engage with the neuroscience community while advancing open and reproducible science. As a Source Party, researchers can submit their work for independent reproduction, showcasing the transparency and accessibility of their methods, code, documentation, and data-sharing practices. As a Reproducing Party, participants can select a Source Party project that aligns with their interests and gain hands-on experience evaluating and reproducing findings from real research studies. The challenge provides opportunities to develop reproducibility skills, engage deeply with emerging research, build new scientific connections, and contribute to strengthening transparency and reliability across neuroscience. Outstanding Source Party-Reproducing Party teams will be recognized at OHBM 2027. Read more at https://ohbm.github.io/ossig-reprochallenge/.
+
+        **Not a Source Party?** If you would like to reproduce someone else's work (Reproducing Party), you don't need to submit an issue. Instead, [fill in our short interest form](https://forms.gle/L4BdYdogVJdxAoBdA) and we will email you when the submitted source projects are available to browse, so you can choose one if you like. Registering your interest doesn't commit you to anything. You can also join the matching session at OHBM 2027 in Toronto.
+
+  - type: input
+    id: title
+    attributes:
+      label: "1. Title of your source work"
+      placeholder: "e.g., Functional connectivity changes during naturalistic viewing"
+    validations:
+      required: true
+
+  - type: input
+    id: abstract
+    attributes:
+      label: "2. Link to abstract, preprint, or publication"
+      description: 'The OHBM abstract or related publication that you offer for reproduction (the "source work").'
+      placeholder: "e.g., https://doi.org/10.xxxx/xxxxx or link to your OHBM abstract"
+    validations:
+      required: true
+
+  - type: input
+    id: authors
+    attributes:
+      label: "3. Corresponding author(s)"
+      description: "Names and institutional affiliations."
+      placeholder: "e.g., Jane Doe, University of Example; John Smith, Institute of Example"
+    validations:
+      required: true
+
+  - type: input
+    id: contact
+    attributes:
+      label: "4. Contact information"
+      description: "Contact email(s)."
+      placeholder: "e.g., jane.doe@example.edu; john.smith@example.org"
+    validations:
+      required: true
+
+  - type: input
+    id: code
+    attributes:
+      label: "5. Link to code repository"
+      description: |
+        Please link to a specific release, tag or commit, so the code stays fixed while teams reproduce it.
+
+        Before submitting, please confirm that your repository contains a README addressing the following items:
+
+        - Brief description of the project and analysis objective
+        - Description of the data used in the source work, including: the type of data (e.g., structural MRI, functional MRI, behavioural); the data format (e.g., BIDS); the level at which it can be shared (raw, preprocessed, or first-level statistics); what is and is not shareable
+        - Instructions for accessing the data
+        - Description of repository contents and organization
+        - Description of any preprocessing required before running the analysis
+        - Software requirements (e.g., Python, R, MATLAB versions; an environment file or container)
+        - Required packages, toolboxes, or dependencies
+        - Step-by-step instructions for running the analysis pipeline
+        - A license for the code
+        - Mapping of scripts/notebooks to the figures and tables they generate (if applicable)
+        - Description of the expected outputs or results (e.g., figures, tables, statistical results)
+        - Notes on computational requirements (e.g., RAM, storage, GPU/HPC resources) (if applicable)
+        - Any known issues, limitations, or special considerations
+      placeholder: "e.g., https://github.com/your-lab/your-project/releases/tag/v1.0"
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: readme_confirmation
+    attributes:
+      label: "README confirmation"
+      options:
+        - label: "I confirm that the repository and README contain sufficient information for a Reproducing Party to independently execute the workflow and generate the reported results without additional guidance."
+          required: true
+
+  - type: textarea
+    id: goal
+    attributes:
+      label: "6. Goal of the reproduction"
+      description: "Define clearly what a reproducing team should aim to reproduce. Point to specific figures, tables or statistics in your abstract or paper, and say what the analysis should produce. If you can, also say what you would consider a successful reproduction."
+      placeholder: |
+        e.g.,
+        - Reproduce Figure 2 (group-level connectivity map) and Table 1 (regression results) of the abstract
+        - A successful reproduction yields the same direction of effect and statistically comparable results (e.g., similar effect sizes)
+    validations:
+      required: true
+
+  - type: dropdown
+    id: hardware
+    attributes:
+      label: "7. Which hardware did you use to run the analysis?"
+      description: "Select the option that best describes where you ran the analysis."
+      options:
+        - "Personal laptop or desktop"
+        - "Institutional computing cluster"
+        - "Cloud computing (e.g., Amazon, Google)"
+        - "Other"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: data_sharing
+    attributes:
+      label: "8. Data sharing possibilities"
+      description: "Select the option that best describes how a version of your data (raw, preprocessed, or first-level statistics) can be shared with a Reproducing Party. A data transfer agreement (DTA) is not a feasible option for this challenge."
+      options:
+        - "Openly available in a public repository"
+        - "Raw data shareable on request (no agreement needed)"
+        - "Only preprocessed data or first-level statistics shareable on request (raw data cannot be shared)"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: data_size
+    attributes:
+      label: "9. Estimated size of the shareable data"
+      options:
+        - "Less than 1 GB"
+        - "1 to 10 GB"
+        - "10 to 100 GB"
+        - "100 GB to 1 TB"
+        - "More than 1 TB"
+        - "I don't know"
+    validations:
+      required: true
+
+  - type: input
+    id: sop
+    attributes:
+      label: "10. Link to SOP or documentation (optional)"
+      description: "Any additional documentation of your procedures."
+      placeholder: "e.g., link to protocol, lab wiki, or methods document"
+
+  - type: input
+    id: data_link
+    attributes:
+      label: "11. Link to data repository (optional)"
+      description: "Only if the data (or a shareable version) is already available."
+      placeholder: "e.g., https://openneuro.org/datasets/ds000000"
+
+  - type: input
+    id: ram
+    attributes:
+      label: "12. Memory (RAM) used (optional)"
+      description: "The amount of memory the analysis needed, as far as you can tell (e.g., peak usage or the capacity of the machine you used)."
+      placeholder: "e.g., 16 GB"
+
+  - type: input
+    id: runtime
+    attributes:
+      label: "13. Approximate run time (optional)"
+      description: "The approximate time the full analysis takes to run, in total or per participant."
+      placeholder: "e.g., about 12 hours in total, or about 20 minutes per participant"
+
+  - type: textarea
+    id: data_access_notes
+    attributes:
+      label: "14. Additional notes on data access (optional)"
+      description: "Practical details on how a reproducing team can get access to the data, such as who to contact or how long it takes."
+      placeholder: "e.g., Access is granted within one week of request via the corresponding author."
+
+  - type: textarea
+    id: notes
+    attributes:
+      label: "15. Additional notes (optional)"
+      description: "Anything else you would like the OSSIG team or other participants to know."
+      placeholder: "e.g., Known limitations, software versions that are required, or questions for reproducing teams."
+
+  - type: checkboxes
+    id: listing_consent
+    attributes:
+      label: "Public listing consent"
+      options:
+        - label: "I agree that the information in this submission will be listed publicly on the challenge website and GitHub page, and may be shared with Reproducing Parties."
+          required: true
