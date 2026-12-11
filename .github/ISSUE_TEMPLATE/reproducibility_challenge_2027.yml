@@ -1,7 +1,7 @@
-name: Reproducibility Challenge - Source Party
-description: Submit your work as a Source Party for the OHBM-OSSIG Reproducibility Challenge.
+name: "OHBM 2027 Reproducibility Challenge – Source Party Submission"
+description: "Submit your work as a Source Party for the 2027 challenge"
 title: "Repro Challenge 2027: "
-labels: ["reproducibility-challenge", "source-party"]
+labels: ["Repro Challenge 2027"]
 body:
   - type: markdown
     attributes:
